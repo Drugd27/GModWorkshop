@@ -1,7 +1,7 @@
 html {
     background-image: url("/blueprint-background.png");
     overflow-x: hidden;
-    
+
     margin: 20px;
 }
 
@@ -10,9 +10,31 @@ body {
     padding: 20px;
 }
 
+
 .page {
-    max-width: fit-content;    
+    max-width: fit-content;
     background: transparent;
+
+}
+
+.funfact {
+    width: fit-content;
+    margin: auto;
+    margin-bottom: 20px;
+    padding: 20px;
+    padding-left: 180px;
+    padding-right: 180px;
+    background: transparent;
+
+    color: white;
+    border: 8px ridge rgb(84, 152, 255);
+    /* From https://css.glass */
+    background: rgba(84, 152, 255, 0.22);
+    border-radius: 10px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
 }
 
 .main-header {
@@ -20,7 +42,12 @@ body {
     padding: 25px;
     background: rgba(0, 0, 0, 0.5);
     border: 4px ridge rgb(84, 152, 255);
-    
+
+
+    transform-style: preserve-3d;
+    transform: rotateX(-10deg);
+    transition: all 0.3s ease-in-out;
+    animation: form-animation 0.5s ease-in-out;
 }
 
 .main-header div {
@@ -39,7 +66,7 @@ body {
 .main-header p {
     font-size: 20px;
     color: rgb(255, 255, 255);
-   
+
 }
 
 .main-header a {
@@ -53,6 +80,93 @@ body {
     margin: auto;
 
 }
+
+/* From Uiverse.io by aboalsim114 */
+.greetingForm {
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    width: fit-content;
+
+    gap: 10px;
+    padding: 20px;
+    padding-left: 180px;
+    padding-right: 180px;
+    overflow: hidden;
+    
+    
+    background: rgba(84, 152, 255, 0.22);
+    border: 4px ridge rgb(84, 152, 255);
+    border-radius: 10px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    transform: rotateX(-10deg);
+    transition: all 0.3s ease-in-out;
+    animation: form-animation 0.5s ease-in-out;
+}
+
+@keyframes form-animation {
+    from {
+        transform: rotateX(-30deg);
+    }
+
+    to {
+        transform: rotateX(0deg);
+    }
+}
+
+.nickInput {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    background-color: transparent;
+    transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    color: rgb(255, 255, 255);
+    border: 2px solid #3b8df2;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+}
+
+.nickInput::placeholder {
+    color: #fff;
+}
+
+.nickInput:hover, .nickInput:focus {
+    border-color: #3b8df2;
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05) rotateY(20deg);
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);
+    outline: none;
+}
+
+.nickButton {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #3b8df2;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    transform: rotateX(-10deg);
+    transition: all 0.3s ease-in-out;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+}
+
+.nickButton:hover {
+    background-color: #0077be;
+    font-size: 17px;
+    transform: scale(1.05) rotateY(20deg) rotateX(10deg);
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
+}
+
 
 .filters {
     width: 300px;
@@ -74,23 +188,36 @@ body {
     padding: 5px;
 }
 
-#typeList {
+ul {
     list-style-type: none;
-    
+
 }
 
-.btn {
-    color: white;
-    background-color: rgba(255, 255, 255, 0.2);
-    border: 2px ridge;
-    width: 45%;
+.filters button {
+    margin: 4px;
+    width: 100px;
+    padding: 8px 16px;
+    border: 3px ridge rgb(84, 152, 255);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+
+}
+
+.filters button.active {
+    background: linear-gradient(rgb(42, 127, 255), rgb(84, 152, 255), rgb(33, 84, 161));
+    border-radius: 10px;
+
 }
 
 .browser {
     margin: 20px;
     padding: 20px;
 
-    
+
 
     border: 4px ridge rgb(84, 152, 255);
     background: rgba(0, 0, 0, 0.5);
@@ -104,11 +231,11 @@ body {
 
     border: 4px ridge rgba(255, 255, 255, 0.2);
     /* From https://css.glass */
-        background: rgba(84, 152, 255, 0.22);
-        border-radius: 10px;
-        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        backdrop-filter: blur(3px);
-        -webkit-backdrop-filter: blur(3px);
+    background: rgba(84, 152, 255, 0.22);
+    border-radius: 10px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
 
 
     color: white;
@@ -116,5 +243,5 @@ body {
 
 .addon-card img {
     border: 4px ridge rgba(255, 255, 255, 0.1);
-    width: 80%;
+    width: 200px;
 }
