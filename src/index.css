@@ -1,8 +1,11 @@
 html {
-    background-image: url("/blueprint-background.png");
     overflow-x: hidden;
+    background-color: black;
 
-    margin: 20px;
+}
+
+main {
+    background-image: url("/blueprint-background.png");
 }
 
 body {

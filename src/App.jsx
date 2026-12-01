@@ -16,11 +16,8 @@ function App() {
       () => hue * -1
   );
 
-
-
   return (
-    <html style={{"filter":`hue-rotate(${hue}deg)`}}>
-      <main className='app'>
+      <main className='app' style={{"filter":`hue-rotate(${hue}deg)`}}>
 
         <ShowHeader/>
         <div className='row'>
@@ -29,12 +26,11 @@ function App() {
           </aside>
           
           <aside className='col-md-10'>
-            <Browse query={query} type={type} hue={hue} invertHue={invertHue}/> 
+            <Browse query={query} type={type} invertHue={invertHue}/> 
           </aside>
         </div>
-            
+        
       </main>
-    </html>
   )
 }
 
